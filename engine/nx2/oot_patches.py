@@ -931,6 +931,37 @@ def patch_box_light(s):
     return s, 1
 
 
+# (hookshot) f_80587c80's foliage quality flags: right after the performance path sets bit 16 (skip the impostors' fade),
+# the scene's own bit is put back (host/oot_foliage.c), so leaves fade between views above 30 fps
+FOLIAGE_OLD = ("    { uint64_t _r = c->x[9] | 0x10000ULL; _r &= 0xFFFFFFFFULL; c->x[9] = _r; }\n"
+               "    { uint64_t _r = (c->z) ? c->x[8] : c->x[9]; _r &= 0xFFFFFFFFULL; c->x[8] = _r; }\n")
+FOLIAGE_NEW = ("    { uint64_t _r = c->x[9] | 0x10000ULL; _r &= 0xFFFFFFFFULL; c->x[9] = _r; }\n"
+               "    hos_oot_foliage_flags(c);   /* (nx2/oot_patches.py: host/oot_foliage.c) */\n"
+               "    { uint64_t _r = (c->z) ? c->x[8] : c->x[9]; _r &= 0xFFFFFFFFULL; c->x[8] = _r; }\n")
+FOLIAGE_HEAD = "void f_80587c80(Ctx *__restrict A64_NOESC c) {\n"
+FOLIAGE_DECL = "void hos_oot_foliage_flags(Ctx *c);\n"
+
+
+def patch_foliage(s):
+    """(text, 1 when made now or found made) in f_80587c80 only"""
+    at = s.find(FOLIAGE_HEAD)
+    if at < 0:
+        return s, 0
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lifted_c
+    m = lifted_c.HEAD.search(s, at + len(FOLIAGE_HEAD))
+    end = m.start() if m else len(s)
+    body = s[at:end]
+    if FOLIAGE_NEW in body:
+        return s, 1
+    if body.count(FOLIAGE_OLD) != 1 or s.count('#include "a64.h"\n') != 1:
+        return s, 0
+    s = s[:at] + body.replace(FOLIAGE_OLD, FOLIAGE_NEW, 1) + s[end:]
+    if FOLIAGE_DECL not in s:
+        s = s.replace('#include "a64.h"\n', '#include "a64.h"\n' + FOLIAGE_DECL, 1)
+    return s, 1
+
+
 def patch_file(s, name, protect_hearts=False):
     """One lifted file's patches (apply(), and nx2/chunks.py edit_c, a process per file): (its text, the places counted in it, the
     lines to print). The counts add up over the files; report() decides from the sums"""
@@ -1089,6 +1120,11 @@ def patch_file(s, name, protect_hearts=False):
     if box != out:
         lines.append("oot_patches: the box lights' reset at reuse in " + name)
     out = box
+    leaves, found = patch_foliage(out) if protect_hearts else (out, 0)
+    counts["foliage fade"] += found
+    if leaves != out:
+        lines.append("oot_patches: the foliage impostors' fade above 30 fps in " + name)
+    out = leaves
     out, whole = patch_whole_frames(out)
     counts["whole sites"] += out.count(WHOLE_MARK)   # (made now, or by an earlier run over this file)
     if whole:
@@ -1179,6 +1215,8 @@ def report(paths, counts, protect_hearts=False):
                            or heap_sites[2] < len(OBJECT_ALLOC_SITES)):
         print("oot_patches: WARNING: the OptimizeChangeBank allocations were found %s times, not once each: a full heap is "
               "not tried again" % heap_sites)
+    if protect_hearts and total["foliage fade"] < 1:
+        print("oot_patches: WARNING: the foliage flags were not found: impostors switch views without a fade")
     if protect_hearts and total["box light"] < 1:
         print("oot_patches: WARNING: the box manager's acquire was not found: reused box lights keep their old dimming")
     if protect_hearts and total["ocb hold"] != 1:
