@@ -1,6 +1,6 @@
 {
-  "version": "1.1.8",
-  "installer_stamp": "20261128-105028",
+  "version": "1.1.9",
+  "installer_stamp": "20261130-111739",
   "engine_base": "v2.3.2",
   "engine_source_sha256": {
     "engine/.gitattributes": "e5f3ddcef39226a920751f1f54d040b0a2fadecf2dfd423d4652c5840c23a7bc",
@@ -1028,8 +1028,8 @@
     "engine/gpu/vk/shaders/taau_upscale.comp": "44dd1fc6bb772f5808dd42ca234dcffd3a0a082d54ff6d9a6319c9c947af8ab2",
     "engine/gpu/vk/shaders/taau_upscale_comp_spv.h": "118a402a1f4d121b7481023a1d7213c3e75916c5dc708d184a0da1ad7f2dc90e",
     "engine/gpu/vk/shaders/taau_upscale_rgba_comp_spv.h": "167d2115425fcfa8f84cec8b246936e742fe76529ef3e84770c1386bd524514e",
-    "engine/gpu/vk/shaders/wb_diff.comp": "5f78e5d21089bef3796cae549de2718d5d8cd565bff727a78dd41b393cafd96d",
-    "engine/gpu/vk/shaders/wb_diff_comp_spv.h": "c207227b0723e110055964c395e4f351de34afa79f27b67d8b4edcb6c0932b9f",
+    "engine/gpu/vk/shaders/wb_diff.comp": "3835e2960c34b8614d508599254befbc13d5ac81d96433562084784637838e39",
+    "engine/gpu/vk/shaders/wb_diff_comp_spv.h": "d0d3681b51e3e645123cef430fc324d3602531b4c2e199e07dbce6444b345da4",
     "engine/gpu/vk/sirit/LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
     "engine/gpu/vk/sirit/LICENSE.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "engine/gpu/vk/sirit/include/sirit/sirit.h": "64e0473c8147148526258609fe29c5e0cef89952f333fe2195044a9b26765e8c",
@@ -1195,7 +1195,7 @@
     "engine/host/mf_av1.c": "381baa8d514f7a9265b79da2a250be9886b9862957fa739f2d370958bc1b9bf5",
     "engine/host/mingw_msvc_shims.c": "a54590163d7be74a7075102abd83e06454d9b44bc9685b668a3d3977adb56b76",
     "engine/host/mkw_glue.c": "87219dea521cee416f2d75daf1462d65d44fb9c454f3309f308f986e3036d1ba",
-    "engine/host/mods.c": "71257e9d45e34c05015eed7f20165a7a2f67deeefe06ed4b1270181118059e47",
+    "engine/host/mods.c": "c5c41ec909c0c3d02e821f6a8623182ae0c9dec14d28a8fdee19de624bfac811",
     "engine/host/mouse_native.c": "8cb3a86cb4d787cce74647976bf22134678a203febaea8a1c49153f60a4e451e",
     "engine/host/msvc_oldnames.c": "2088339473fc6fa75f3e7985b4dcffd28100220a8762a88789735e6940aaa457",
     "engine/host/names_native.c": "8eb32af8f13bc48fb26519469b9dba9d2ae14084792a2a94fc48151d4d762ea3",
@@ -1235,6 +1235,7 @@
     "engine/host/oot_autoload.h": "e5edcdcc7d4e858895878f1d7367ced9332a8050bb98cc106459fb8435060d4a",
     "engine/host/oot_box_light.c": "09930983aa524100b5908485aa2e80f72c4e761a8a9c421e5a7f12c766513f91",
     "engine/host/oot_damage.c": "55cf37789c49cb3e2a71c983d932956b725283aac580bd349fb5806c05479b77",
+    "engine/host/oot_foliage.c": "edb4abeae00326efe80673184ff6a2e560af7b7778a8ec4d58f6df5f68d2bc64",
     "engine/host/oot_fov.c": "acefd40592185ef8d2651c6bf658e1421b9a06d6fad606160431ffc32278e0fd",
     "engine/host/oot_heap_retry.c": "71884443684a7b8be4fcf4d1761109d9a1fd05674c13b2c9d1b9bd025804fbfc",
     "engine/host/oot_high_fps.c": "1251339e518a9e7ac8c1d9745be06a9aad33b2f4b0f19445c049f574688e97a2",
@@ -1307,7 +1308,7 @@
     "engine/nx2/ocr_view.py": "e470a34314beaf84a39559f68b9e2912b488b1f0e29dece3fdede90bcc9a509f",
     "engine/nx2/oot_fov.py": "48b9107689a63f71703404030c84d93be54d09f1e381feaccdfb4cca56e3cd4c",
     "engine/nx2/oot_jitter.py": "e61119c4f38fc5adcbf6d8383ae26d8e78b321f17a659045d254b66c0d9bcd34",
-    "engine/nx2/oot_patches.py": "635e49e992f132a6fe77f63df2c2c7f0408d90fe5d949a788fbeffaa531e0d54",
+    "engine/nx2/oot_patches.py": "f13f9c0d8195c65767c03c0f57360bb52b7cac75825ae013a2e59abf4b815fa1",
     "engine/nx2/oot_wide.py": "ade583cda887e1d29ab4aef3cc5f31b22518dfc9e3375497fccc32353805d985",
     "engine/nx2/pgo_pieces.py": "24bcd8eefd96cc2bf87e87ff8fd1db904e466a6323dec7906284d8b3e2925d76",
     "engine/nx2/pipeline_share.py": "aeed07f5c75e467db2ca1cffc64d2f392d5fa92f7254e9eef60748584e8b27f6",
@@ -1884,6 +1885,7 @@
     "engine/tests/test_mirror_trim.cpp": "47955fa38d7d6fc2a7c7a0ca508683bf2efdc4f695ad4d77ca3fb204ebd1aa65",
     "engine/tests/test_mirror_trim.py": "50d5ef98f88fe8c64011dca0a0f4523b77cac898952e17b85737b433db64d547",
     "engine/tests/test_missing_nup.py": "01d916de5e419be0ecd32097e1f5d63d732caf15ecf6c43bd54800241bef702e",
+    "engine/tests/test_mods_path_key.py": "79edf41b5205756f48637fdc145de0cc6d88385f6200c138acb9da1cf4bd8aa6",
     "engine/tests/test_mods_size_table.py": "c046196fcf99a967710efc369ffc69fac52f080fba11f2afd6d8b117616ec9a0",
     "engine/tests/test_module_ids.py": "cd57663c3046dd63b1c6f58af1a4ba1f81fda3c97345310ec942061f20a92169",
     "engine/tests/test_motion.py": "8b5375e0b126c592913bec5bd9140d96dc0721f77b1f5472fc2c0d4f5e3dbcd0",
@@ -2259,7 +2261,7 @@
     "engine/tests/utf8_paths_test.c": "b05d0fcbac7c767a379da993ae3cee78b05d98033086c69e2d25a1cfb55ec4b9",
     "engine/tests/vulkan_copy_span_gpu.cpp": "f8cdb6ab9aee7f200c4ef862218ee7dc709c4127a9252e807256cd4b61691661",
     "engine/tests/warm_bounded_test.cpp": "ba5323bf7de968c25607c662f72544197de106499c522fe33a153587f9f07bb2",
-    "engine/tests/wb_diff_observations_gpu.cpp": "4147de19de39b9e5076cd59984123d4494308962154f1aa14226e4107070a285",
+    "engine/tests/wb_diff_observations_gpu.cpp": "ee1fe9b5ecb39e1547b08097574cb2b3785d715884dfe5e3bc00d3c9f16715d9",
     "engine/tests/windows_display_startup_test.c": "e46f373eda677155ebf3422513c61528f81d13b459f7f74476b627033762c203",
     "engine/tests/windows_stop_test.c": "fe6e86bb7188dec0755625f86874a48eb6410d480c3237dacd0ea6b98ada33dc",
     "engine/third_party/a64-kit/NOTICE.TOTKPort.md": "4e7a7294ea7089067029ea23c99b3a41c428e68e7356d716020bee4e024d81b5",
@@ -2670,10 +2672,10 @@
     "engine/wgpu-native/wgpu-native-meta/webgpu.yml": "f9e2ef6f1b5f91ad1c077c15c6fba5f55e6f52935af2adef40bc5597b06bb5ca",
     "engine/wgpu-native/wgpu-native-meta/wgpu-native-git-tag": "390263a8ff03ba3577a2d161b36b5bceb3efa9b668b9dd8aa225aa308aefd03a"
   },
-  "notes": "Corresponding source for v1.1.8: first-adult-night clock fix in Hyrule Field and in the save, FSR 3.1/3.1.6/4 texture LOD bias, Ganons Tower box-light reset, stick full-push threshold. No game data, translated game code or bundled recordings.",
-  "distribution_status": "release 1.1.8; no bundled recordings",
+  "notes": "Corresponding source for v1.1.9: lock-on arrows (write-back diff per vector), foliage impostor fade above 30 fps, mod path key with doubled slashes. No game data, translated game code or bundled recordings.",
+  "distribution_status": "release 1.1.9; no bundled recordings",
   "git_normalized_source_sha256": {
     "engine/gpu/build-shadertool.bat": "9c799d781e874d8f224ee44b54ecc2c21cf7f4d872c62046177129506811ca77"
   },
-  "installer_sha256": "fd1686e13a200af4e64e9faba1751e7badbea0f330872594b31d9d622c3de914"
+  "installer_sha256": "dc02367772239a39b083015139b3192ea70e5e9c57eafffebeb4694b56e840c2"
 }
