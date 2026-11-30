@@ -4,7 +4,7 @@ The game's audio thread opens streams as `content:/Voice/Resource//Stream/x.bwav
 mods' table is keyed by the path lower-cased with `/` for `\\` (lower_slash), so `voice/resource//stream/x.bwav` never
 matched the mod's `voice/resource/stream/x.bwav`: no mod could replace a streamed .bwav (voice lines, music), although the
 same file in a loose RomFS worked, as Windows ignores the extra slashes
-([LongshotLauncher #341](https://git.magicbean.dev/MagicBeanDev/LongshotLauncher/issues/341)).
+.
 
 The check cuts lower_slash out of host/mods.c, compiles it, and checks the key it gives for the game's spellings of one
 path: all must be the one key, and a plain path must come out as it did. Host paths are not touched, only the lookup key.
